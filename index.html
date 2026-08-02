@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal.</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+      <div class="student-container">
+        <div class="student-content">
+            <h1>Student Result Checker</h1>
+
+             <button id="check-btn">
+               Check Pass Students
+            </button>
+
+              <div id="result"></div>
+        </div>
+      </div>
+
+      <script>
+const students = [
+
+{
+    id:1,
+    name:"Ajeet",
+    marks:85
+},
+
+{
+    id:2,
+    name:"Rahul",
+    marks:32
+},
+
+{
+    id:3,
+    name:"Priya",
+    marks:76
+},
+
+{
+    id:4,
+    name:"Aman",
+    marks:28
+}
+
+];
+
+const checkBtn = document.querySelector("#check-btn");
+const result = document.querySelector("#result");
+
+checkBtn.addEventListener('click',()=>{
+    result.innerHTML = "";
+    const hasPass = students.some((student)=>{
+    return student.marks >= 35;
+})
+
+    if(hasPass){
+        result.innerHTML = `
+        <h2>yes atleast one student pass</h2>
+        `
+        
+    }
+    else{
+        result.innerHTML = `
+        <h2>No one student pass</h2>
+        `
+       
+    }
+})
+
+</script>
+</body>
+</html>
